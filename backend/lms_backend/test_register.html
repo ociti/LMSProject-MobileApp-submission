@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My LMS - Student Registration</title>
+</head>
+<body>
+    <h2>My LMS - Student Registration</h2>
+
+    <form id="registerForm">
+        <label>Full Name:</label><br>
+        <input type="text" id="full_name" required>
+        <br><br>
+
+        <label>Date of Birth:</label><br>
+        <input type="date" id="date_of_birth" required>
+        <br><br>
+
+        <label>Gender:</label><br>
+        <select id="gender" required>
+            <option value="">Select gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+        <br><br>
+
+        <label>School Level:</label><br>
+        <select id="school_level" required>
+            <option value="">Select school level</option>
+            <option value="Nursery">Nursery</option>
+            <option value="Primary">Primary</option>
+            <option value="Secondary">Secondary</option>
+        </select>
+        <br><br>
+
+        <label>Username:</label><br>
+        <input type="text" id="username" minlength="3" required>
+        <br><br>
+
+        <label>Password (at least 8 characters):</label><br>
+        <input type="password" id="password" minlength="8" required>
+        <br><br>
+
+        <button type="submit">Register Student</button>
+    </form>
+
+    <p id="result" role="status"></p>
+
+    <script>
+        const form = document.getElementById("registerForm");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+
+            result.textContent = "Registering student...";
+
+            const data = {
+                full_name: document.getElementById("full_name").value.trim(),
+                date_of_birth: document.getElementById("date_of_birth").value,
+                gender: document.getElementById("gender").value,
+                school_level: document.getElementById("school_level").value,
+                username: document.getElementById("username").value.trim(),
+                password: document.getElementById("password").value
+            };
+
+            try {
+                const response = await fetch("register.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const answer = await response.json();
+
+                if (response.ok && answer.success) {
+                    result.textContent =
+                        answer.message +
+                        " Your admission number is: " +
+                        answer.admission_no;
+
+                    form.reset();
+                } else {
+                    result.textContent =
+                        answer.message || "Registration failed.";
+                }
+            } catch (error) {
+                result.textContent =
+                    "Could not contact the server. Check Apache and your PHP files.";
+            }
+        });
+    </script>
+</body>
+</html>

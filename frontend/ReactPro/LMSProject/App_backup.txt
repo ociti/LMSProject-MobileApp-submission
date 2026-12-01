@@ -1,0 +1,680 @@
+
+import React, { useState } from 'react';
+import {
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+  ScrollView,
+  TextInput,
+  TouchableOpacity,
+  KeyboardAvoidingView,
+  Platform,
+  Alert,
+} from 'react-native';
+
+const features = [
+  {
+    icon: '📚',
+    title: 'My Courses',
+    description: 'Access your courses and learning topics.',
+  },
+  {
+    icon: '📖',
+    title: 'Learning Materials',
+    description: 'Explore notes, resources, and study materials.',
+  },
+  {
+    icon: '📝',
+    title: 'Quizzes & Assignments',
+    description: 'Practise your knowledge and complete tasks.',
+  },
+  {
+    icon: '💬',
+    title: 'Discussion Forums',
+    description: 'Share ideas and learn with other students.',
+  },
+];
+
+export default function App() {
+  const [page, setPage] = useState('home');
+
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  function handleRegister() {
+    if (!name.trim() || !email.trim() || !password) {
+      Alert.alert('Missing information', 'Please complete all fields.');
+      return;
+    }
+
+    Alert.alert(
+      'Registration not connected',
+      'Your form is working, but saving accounts requires our PHP backend.'
+    );
+  }
+
+  function handleLogin() {
+    if (!email.trim() || !password) {
+      Alert.alert('Missing information', 'Enter your email and password.');
+      return;
+    }
+
+    Alert.alert(
+      'Login not connected',
+      'We will connect login to PHP and MySQL in a later step.'
+    );
+  }
+
+  function goToHome() {
+    setPage('home');
+  }
+
+  function goToLogin() {
+    setPage('login');
+  }
+
+  function goToRegister() {
+    setPage('register');
+  }
+
+  function Navigation() {
+    return (
+      <View style={styles.nav}>
+        <TouchableOpacity onPress={goToHome}>
+          <Text style={styles.navText}>Home</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={() => setPage('about')}>
+          <Text style={styles.navText}>About Us</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity onPress={() => setPage('contact')}>
+          <Text style={styles.navText}>Contact</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
+
+  function FeatureCard({ icon, title, description }) {
+    return (
+      <View style={styles.featureCard}>
+        <Text style={styles.featureIcon}>{icon}</Text>
+
+        <View style={styles.featureInfo}>
+          <Text style={styles.featureTitle}>{title}</Text>
+          <Text style={styles.featureDescription}>
+            {description}
+          </Text>
+        </View>
+      </View>
+    );
+  }
+
+  function FormInput({
+    label,
+    value,
+    onChangeText,
+    placeholder,
+    secureTextEntry = false,
+    keyboardType = 'default',
+    autoCapitalize = 'none',
+  }) {
+    return (
+      <View style={styles.inputGroup}>
+        <Text style={styles.inputLabel}>{label}</Text>
+
+        <TextInput
+          style={styles.input}
+          value={value}
+          onChangeText={onChangeText}
+          placeholder={placeholder}
+          placeholderTextColor="#8792A5"
+          secureTextEntry={secureTextEntry}
+          keyboardType={keyboardType}
+          autoCapitalize={autoCapitalize}
+        />
+      </View>
+    );
+  }
+
+  function ActionButton({ title, onPress, secondary = false }) {
+    return (
+      <TouchableOpacity
+        style={secondary ? styles.secondaryButton : styles.primaryButton}
+        onPress={onPress}
+        activeOpacity={0.8}
+      >
+        <Text
+          style={
+            secondary
+              ? styles.secondaryButtonText
+              : styles.primaryButtonText
+          }
+        >
+          {title}
+        </Text>
+      </TouchableOpacity>
+    );
+  }
+
+  function LandingPage() {
+    return (
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <View style={styles.hero}>
+          <Navigation />
+
+          <Text style={styles.brand}>My LMS</Text>
+
+          <Text style={styles.heroTitle}>
+            Learn Anywhere, Anytime!
+          </Text>
+
+          <Text style={styles.heroDescription}>
+            Access your courses, explore learning materials,
+            complete assignments, and grow your knowledge
+            in one place.
+          </Text>
+
+          <ActionButton
+            title="Join Now"
+            onPress={goToRegister}
+          />
+
+          <ActionButton
+            title="Login to Your Account"
+            onPress={goToLogin}
+            secondary
+          />
+
+          <Text style={styles.heroNote}>
+            Your learning journey starts here.
+          </Text>
+        </View>
+
+        <View style={styles.contentSection}>
+          <Text style={styles.sectionTitle}>
+            Welcome to My LMS
+          </Text>
+
+          <Text style={styles.sectionDescription}>
+            Our Learning Management System helps students
+            access educational resources and manage their
+            learning activities from one place.
+          </Text>
+
+          <Text style={styles.sectionTitle}>
+            Explore Your Learning Space
+          </Text>
+
+          {features.map((feature) => (
+            <FeatureCard
+              key={feature.title}
+              icon={feature.icon}
+              title={feature.title}
+              description={feature.description}
+            />
+          ))}
+
+          <View style={styles.aboutBox}>
+            <Text style={styles.sectionTitle}>
+              Learn. Practise. Grow.
+            </Text>
+
+            <Text style={styles.sectionDescription}>
+              Study at your own pace, keep track of your
+              learning activities, and build your skills
+              for a brighter future.
+            </Text>
+
+            <ActionButton
+              title="Create Your Account"
+              onPress={goToRegister}
+            />
+          </View>
+
+          <View style={styles.contactBox}>
+            <Text style={styles.contactTitle}>
+              Contact Us
+            </Text>
+
+            <Text style={styles.contactText}>
+              Need help with the LMS? Contact your school
+              administrator for assistance.
+            </Text>
+
+            <TouchableOpacity
+              onPress={() => setPage('contact')}
+            >
+              <Text style={styles.linkText}>
+                More contact information
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          <Text style={styles.footer}>
+            © 2026 My LMS. All rights reserved.
+          </Text>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  function LoginPage() {
+    return (
+      <ScrollView
+        contentContainerStyle={styles.formScroll}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={styles.formCard}>
+          <Text style={styles.formBrand}>My LMS</Text>
+
+          <Text style={styles.formTitle}>Welcome Back!</Text>
+
+          <Text style={styles.formDescription}>
+            Sign in to continue your learning journey.
+          </Text>
+
+          <FormInput
+            label="Email Address"
+            value={email}
+            onChangeText={setEmail}
+            placeholder="Enter your email"
+            keyboardType="email-address"
+          />
+
+          <FormInput
+            label="Password"
+            value={password}
+            onChangeText={setPassword}
+            placeholder="Enter your password"
+            secureTextEntry
+          />
+
+          <ActionButton
+            title="Login"
+            onPress={handleLogin}
+          />
+
+          <TouchableOpacity onPress={goToRegister}>
+            <Text style={styles.switchText}>
+              Don't have an account? Register
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={goToHome}>
+            <Text style={styles.backText}>
+              ← Back to Home
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  function RegisterPage() {
+    return (
+      <ScrollView
+        contentContainerStyle={styles.formScroll}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={styles.formCard}>
+          <Text style={styles.formBrand}>My LMS</Text>
+
+          <Text style={styles.formTitle}>Create Account</Text>
+
+          <Text style={styles.formDescription}>
+            Register to begin your learning journey.
+          </Text>
+
+          <FormInput
+            label="Full Name"
+            value={name}
+            onChangeText={setName}
+            placeholder="Enter your full name"
+            autoCapitalize="words"
+          />
+
+          <FormInput
+            label="Email Address"
+            value={email}
+            onChangeText={setEmail}
+            placeholder="Enter your email"
+            keyboardType="email-address"
+          />
+
+          <FormInput
+            label="Password"
+            value={password}
+            onChangeText={setPassword}
+            placeholder="Create a password"
+            secureTextEntry
+          />
+
+          <ActionButton
+            title="Register"
+            onPress={handleRegister}
+          />
+
+          <TouchableOpacity onPress={goToLogin}>
+            <Text style={styles.switchText}>
+              Already have an account? Login
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity onPress={goToHome}>
+            <Text style={styles.backText}>
+              ← Back to Home
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  function InformationPage({ about = false }) {
+    return (
+      <ScrollView contentContainerStyle={styles.formScroll}>
+        <View style={styles.formCard}>
+          <Text style={styles.formBrand}>My LMS</Text>
+
+          <Text style={styles.formTitle}>
+            {about ? 'About Us' : 'Contact Us'}
+          </Text>
+
+          <Text style={styles.sectionDescription}>
+            {about
+              ? 'My LMS is designed to help students access courses, learning resources, quizzes, assignments, and discussion forums in one place.'
+              : 'For assistance with courses, learning materials, assignments, or account access, please contact your school administrator.'}
+          </Text>
+
+          <ActionButton
+            title="Join Now"
+            onPress={goToRegister}
+          />
+
+          <ActionButton
+            title="Login"
+            onPress={goToLogin}
+            secondary
+          />
+
+          <TouchableOpacity onPress={goToHome}>
+            <Text style={styles.backText}>
+              ← Back to Home
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+    );
+  }
+
+  return (
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <StatusBar style="light" />
+
+      {page === 'home' && <LandingPage />}
+      {page === 'login' && <LoginPage />}
+      {page === 'register' && <RegisterPage />}
+      {page === 'about' && <InformationPage about />}
+      {page === 'contact' && <InformationPage />}
+    </KeyboardAvoidingView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F3F6FB',
+  },
+
+  hero: {
+    backgroundColor: '#173B72',
+    paddingHorizontal: 24,
+    paddingTop: 48,
+    paddingBottom: 35,
+    borderBottomLeftRadius: 28,
+    borderBottomRightRadius: 28,
+  },
+
+  nav: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 40,
+  },
+
+  navText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+
+  brand: {
+    color: '#FFFFFF',
+    fontSize: 22,
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+
+  heroTitle: {
+    color: '#FFFFFF',
+    fontSize: 31,
+    lineHeight: 39,
+    fontWeight: 'bold',
+    marginBottom: 14,
+  },
+
+  heroDescription: {
+    color: '#E0E9F8',
+    fontSize: 15,
+    lineHeight: 24,
+    marginBottom: 25,
+  },
+
+  primaryButton: {
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 15,
+    paddingHorizontal: 18,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+
+  primaryButtonText: {
+    color: '#173B72',
+    fontSize: 16,
+    fontWeight: 'bold',
+  },
+
+  secondaryButton: {
+    borderWidth: 1,
+    borderColor: '#FFFFFF',
+    paddingVertical: 14,
+    paddingHorizontal: 18,
+    borderRadius: 10,
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+
+  secondaryButtonText: {
+    color: '#FFFFFF',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+
+  heroNote: {
+    color: '#D4E2F7',
+    textAlign: 'center',
+    fontSize: 12,
+    marginTop: 8,
+  },
+
+  contentSection: {
+    padding: 20,
+  },
+
+  sectionTitle: {
+    color: '#173B72',
+    fontSize: 21,
+    lineHeight: 28,
+    fontWeight: 'bold',
+    marginBottom: 12,
+  },
+
+  sectionDescription: {
+    color: '#596579',
+    fontSize: 15,
+    lineHeight: 24,
+    marginBottom: 25,
+  },
+
+  featureCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    padding: 17,
+    borderRadius: 14,
+    marginBottom: 13,
+    borderWidth: 1,
+    borderColor: '#E1E8F0',
+  },
+
+  featureIcon: {
+    fontSize: 29,
+    marginRight: 15,
+  },
+
+  featureInfo: {
+    flex: 1,
+  },
+
+  featureTitle: {
+    color: '#173B72',
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 6,
+  },
+
+  featureDescription: {
+    color: '#596579',
+    fontSize: 13,
+    lineHeight: 20,
+  },
+
+  aboutBox: {
+    backgroundColor: '#E7EEF9',
+    padding: 20,
+    borderRadius: 14,
+    marginTop: 18,
+    marginBottom: 20,
+  },
+
+  contactBox: {
+    paddingVertical: 15,
+  },
+
+  contactTitle: {
+    color: '#173B72',
+    fontSize: 19,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+
+  contactText: {
+    color: '#596579',
+    fontSize: 14,
+    lineHeight: 22,
+    marginBottom: 12,
+  },
+
+  linkText: {
+    color: '#245BB5',
+    fontWeight: 'bold',
+    fontSize: 14,
+  },
+
+  footer: {
+    color: '#7A8494',
+    textAlign: 'center',
+    fontSize: 12,
+    paddingVertical: 25,
+  },
+
+  formScroll: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    padding: 22,
+  },
+
+  formCard: {
+    backgroundColor: '#FFFFFF',
+    padding: 24,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#E1E8F0',
+  },
+
+  formBrand: {
+    color: '#245BB5',
+    fontSize: 20,
+    fontWeight: 'bold',
+    marginBottom: 22,
+  },
+
+  formTitle: {
+    color: '#173B72',
+    fontSize: 27,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+
+  formDescription: {
+    color: '#596579',
+    fontSize: 14,
+    lineHeight: 22,
+    marginBottom: 25,
+  },
+
+  inputGroup: {
+    marginBottom: 18,
+  },
+
+  inputLabel: {
+    color: '#26364D',
+    fontSize: 14,
+    fontWeight: '600',
+    marginBottom: 8,
+  },
+
+  input: {
+    backgroundColor: '#F8FAFD',
+    borderWidth: 1,
+    borderColor: '#D8E1EF',
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 13,
+    color: '#172B4D',
+    fontSize: 15,
+  },
+
+  switchText: {
+    color: '#245BB5',
+    fontSize: 14,
+    textAlign: 'center',
+    fontWeight: '600',
+    marginTop: 15,
+    lineHeight: 22,
+  },
+
+  backText: {
+    color: '#596579',
+    fontSize: 14,
+    textAlign: 'center',
+    marginTop: 22,
+  },
+});
